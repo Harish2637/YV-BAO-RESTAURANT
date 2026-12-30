@@ -1,0 +1,34 @@
+YV RESTAURANT LOCAL SETUP
+=========================
+
+This downloaded version uses local file storage. You do not need MySQL, TiDB,
+DATABASE_URL, or a manually created JWT secret.
+
+1. Open this folder in VS Code.
+2. Run:
+
+   npm install
+   npm run dev
+
+3. Open the local URL shown in the terminal.
+4. Select OWNER LOGIN and use:
+
+   Username: YVbrothers
+   Password: 0330@96
+
+After signing in, open OWNER SETTINGS in the dashboard to change the username
+and password. The current password is required for security.
+
+If you forget the password, stop the dev server and run this command in the
+project folder. It changes only the owner account and preserves all menu data:
+
+   npm run owner:reset -- --username NewUsername --password NewPassword123
+
+The first startup automatically creates a private data/ folder containing the
+menu data, owner account, uploaded menu images, and a generated session secret.
+The data/ folder is ignored by Git so private local data is not uploaded to
+GitHub. Do not delete data/yv-restaurant.json if you want to keep dashboard
+changes.
+
+Google Sheets order logging remains configured in the frontend. Update the
+Apps Script URL in the frontend only if you deploy a different script.
